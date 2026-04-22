@@ -6,13 +6,14 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.sportsync.data.AuthViewModel
-
+import com.example.sportsync.data.MealViewModel
 
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
     val authViewModel: AuthViewModel = viewModel()
     val workoutViewModel: WorkoutViewModel = viewModel()
+    val mealViewModel: MealViewModel = viewModel()
 
     NavHost(navController = navController, startDestination = "login") {
         composable("login") {
@@ -42,7 +43,8 @@ fun AppNavigation() {
             WorkoutListScreen(
                 viewModel = workoutViewModel,
                 onAddWorkout = { navController.navigate("addWorkout") },
-                onAddCategory = { navController.navigate("addCategory") }
+                onAddCategory = { navController.navigate("addCategory") },
+                onNavigateToMeals = { navController.navigate("mealList") }
             )
         }
         composable("addWorkout") {
@@ -54,6 +56,18 @@ fun AppNavigation() {
         composable("addCategory") {
             AddCategoryScreen(
                 viewModel = workoutViewModel,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+        composable("mealList") {
+            MealListScreen(
+                viewModel = mealViewModel,
+                onAddMeal = { navController.navigate("addMeal") }
+            )
+        }
+        composable("addMeal") {
+            AddMealScreen(
+                viewModel = mealViewModel,
                 onNavigateBack = { navController.popBackStack() }
             )
         }

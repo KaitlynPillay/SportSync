@@ -19,14 +19,22 @@ import androidx.compose.ui.unit.sp
 fun WorkoutListScreen(
     viewModel: WorkoutViewModel,
     onAddWorkout: () -> Unit,
-    onAddCategory: () -> Unit
+    onAddCategory: () -> Unit,
+    onNavigateToMeals: () -> Unit
 ) {
     val workouts by viewModel.workouts.collectAsState()
     val categories by viewModel.categories.collectAsState()
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("My Workouts") })
+            TopAppBar(
+                title = { Text("My Workouts") },
+                actions = {
+                    TextButton(onClick = onNavigateToMeals) {
+                        Text("Nutrition", color = Color(0xFFff8ea1))
+                    }
+                }
+            )
         },
         floatingActionButton = {
             Column(horizontalAlignment = Alignment.End) {
