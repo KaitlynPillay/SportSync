@@ -20,14 +20,22 @@ import com.example.sportsync.data.MealViewModel
 @Composable
 fun MealListScreen(
     viewModel: MealViewModel,
-    onAddMeal: () -> Unit
+    onAddMeal: () -> Unit,
+    onNavigateToSuggestions: () -> Unit
 ) {
     val meals by viewModel.allMeals.collectAsState()
     val totalCalories by viewModel.totalCaloriesToday.collectAsState()
 
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Nutrition Tracker") })
+            TopAppBar(
+                title = { Text("Nutrition Tracker") },
+                actions = {
+                    TextButton(onClick = onNavigateToSuggestions) {
+                        Text("Suggest Meals", color = Color(0xFFff8ea1))
+                    }
+                }
+            )
         },
         floatingActionButton = {
             FloatingActionButton(

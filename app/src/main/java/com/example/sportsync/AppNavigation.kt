@@ -71,5 +71,19 @@ fun AppNavigation() {
                 onNavigateBack = { navController.popBackStack() }
             )
         }
+
+        composable("mealList") {
+            MealListScreen(
+                viewModel = mealViewModel,
+                onAddMeal = { navController.navigate("addMeal") },
+                onNavigateToSuggestions = { navController.navigate("mealSuggestions") }
+            )
+        }
+
+        composable("mealSuggestions") {
+            MealSuggestionScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
     }
 }
