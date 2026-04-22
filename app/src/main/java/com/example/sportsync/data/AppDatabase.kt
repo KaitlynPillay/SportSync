@@ -1,18 +1,20 @@
-package com.example.sportsync.data
-
+package com.example.sportsync
 
 import android.annotation.SuppressLint
 import android.content.Context
-import androidx.room3.Room
 import androidx.room3.Database
+import androidx.room3.Room
 import androidx.room3.RoomDatabase
-import com.example.SportSync.data.User
+import com.example.sportsync.data.User
+import com.example.sportsync.data.UserDao
 
 @SuppressLint("RestrictedApi")
-@Database(entities = [User::class], version = 1)
+@Database(entities = [User::class, Category::class, Workout::class], version = 2)
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun userDao(): UserDao
+    abstract fun categoryDao(): CategoryDao
+    abstract fun workoutDao(): WorkoutDao
 
     companion object {
         @Volatile
@@ -24,7 +26,9 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "sportsync_database"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }

@@ -1,4 +1,4 @@
-package com.example.SportSync.data
+package com.example.sportsync.data
 
 import androidx.room3.Entity
 import androidx.room3.PrimaryKey

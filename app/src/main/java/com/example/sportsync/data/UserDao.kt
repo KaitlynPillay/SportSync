@@ -4,7 +4,7 @@ package com.example.sportsync.data
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.Dao
-import com.example.SportSync.data.User
+import com.example.sportsync.data.User
 
 @Dao
 interface UserDao {

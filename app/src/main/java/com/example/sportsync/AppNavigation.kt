@@ -7,10 +7,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.sportsync.data.AuthViewModel
 
+
 @Composable
 fun AppNavigation() {
     val navController = rememberNavController()
     val authViewModel: AuthViewModel = viewModel()
+    val workoutViewModel: WorkoutViewModel = viewModel()
 
     NavHost(navController = navController, startDestination = "login") {
         composable("login") {
@@ -21,7 +23,9 @@ fun AppNavigation() {
                     navController.navigate("register")
                 },
                 onLoginSuccess = {
-                    // Navigate to your home screen here later
+                    navController.navigate("workoutList") {
+                        popUpTo("login") { inclusive = true }
+                    }
                 }
             )
         }
@@ -32,6 +36,25 @@ fun AppNavigation() {
                     authViewModel.clearErrors()
                     navController.navigate("login")
                 }
+            )
+        }
+        composable("workoutList") {
+            WorkoutListScreen(
+                viewModel = workoutViewModel,
+                onAddWorkout = { navController.navigate("addWorkout") },
+                onAddCategory = { navController.navigate("addCategory") }
+            )
+        }
+        composable("addWorkout") {
+            AddWorkoutScreen(
+                viewModel = workoutViewModel,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+        composable("addCategory") {
+            AddCategoryScreen(
+                viewModel = workoutViewModel,
+                onNavigateBack = { navController.popBackStack() }
             )
         }
     }
